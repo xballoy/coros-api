@@ -38,7 +38,7 @@
     "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "fast-check": "4.11.1",
+    "fast-check": "5.0.1",
     "lefthook": "2.3.3",
     "msw": "3.0.11",
     "typescript": "npm:@typescript/typescript6@6.0.2",
