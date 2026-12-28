@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { parseLocalePayload } from './fetch-locale-map.js';
 
@@ -41,13 +41,13 @@ describe('parseLocalePayload', () => {
     expect(() => parseLocalePayload('')).toThrow('Locale map did not contain expected window.en_US payload');
   });
 
-  it('round-trips arbitrary string-to-string maps via exact marker', () => {
+  it('round-trips arbitrary string-to-string maps via exact marker', async () => {
     const mapArbitrary = fc.dictionary(
       fc.string({ minLength: 1, maxLength: 20 }).filter((s) => !s.includes('"') && !s.includes('\\')),
       fc.string({ maxLength: 50 }).filter((s) => !s.includes('"') && !s.includes('\\')),
     );
 
-    fc.assert(
+    await fc.assert(
       fc.property(mapArbitrary, (map) => {
         const text = `window.en_US=${JSON.stringify(map)};`;
         expect(parseLocalePayload(text)).toEqual(map);

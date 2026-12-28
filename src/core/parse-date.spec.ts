@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { InvalidParameterError } from './invalid-parameter-error.js';
 import { parseDate } from './parse-date.js';
@@ -19,8 +19,8 @@ const validDateArbitrary = fc
 const invalidDateArbitrary = fc.string().filter((s) => !/^\d{4}-\d{2}-\d{2}$/.test(s));
 
 describe('parseDate', () => {
-  it('parses valid YYYY-MM-DD dates and preserves year/month/day', () => {
-    fc.assert(
+  it('parses valid YYYY-MM-DD dates and preserves year/month/day', async () => {
+    await fc.assert(
       fc.property(validDateArbitrary, ({ str, year, month, day }) => {
         const result = parseDate(str, 'test');
         expect(result.getFullYear()).toBe(year);
@@ -30,8 +30,8 @@ describe('parseDate', () => {
     );
   });
 
-  it('throws InvalidParameterError for strings not matching YYYY-MM-DD', () => {
-    fc.assert(
+  it('throws InvalidParameterError for strings not matching YYYY-MM-DD', async () => {
+    await fc.assert(
       fc.property(invalidDateArbitrary, (input) => {
         expect(() => parseDate(input, 'test')).toThrow(InvalidParameterError);
       }),

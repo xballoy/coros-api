@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DefaultFileType, FileTypeKeys, getFileTypeFromKey, isValidFileTypeKey } from './file-type.js';
 
@@ -32,8 +32,8 @@ describe('File Type', () => {
       expect(isValidFileTypeKey(fileType)).toBe(true);
     });
 
-    it('should be an invalid file type', () => {
-      fc.assert(
+    it('should be an invalid file type', async () => {
+      await fc.assert(
         fc.property(InvalidFileTypeArbitrary, (input) => {
           expect(isValidFileTypeKey(input)).toBe(false);
         }),

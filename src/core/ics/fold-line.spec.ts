@@ -1,12 +1,12 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { foldLine } from './fold-line.js';
 
 const octetLength = (value: string) => new TextEncoder().encode(value).length;
 
 describe('foldLine', () => {
-  it('returns a single-element array for strings <= 75 octets', () => {
-    fc.assert(
+  it('returns a single-element array for strings <= 75 octets', async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 75 }), (line) => {
         fc.pre(octetLength(line) <= 75);
         const result = foldLine(line);
@@ -16,8 +16,8 @@ describe('foldLine', () => {
     );
   });
 
-  it('every segment is at most 75 octets', () => {
-    fc.assert(
+  it('every segment is at most 75 octets', async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: 'grapheme', maxLength: 500 }), (line) => {
         const result = foldLine(line);
         for (const segment of result) {
@@ -27,8 +27,8 @@ describe('foldLine', () => {
     );
   });
 
-  it('concatenating segments (stripping continuation space) reproduces the original', () => {
-    fc.assert(
+  it('concatenating segments (stripping continuation space) reproduces the original', async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: 'grapheme', maxLength: 500 }), (line) => {
         const result = foldLine(line);
         const reconstructed = result.map((segment, index) => (index === 0 ? segment : segment.slice(1))).join('');
@@ -37,8 +37,8 @@ describe('foldLine', () => {
     );
   });
 
-  it('continuation lines always start with a space', () => {
-    fc.assert(
+  it('continuation lines always start with a space', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 76, maxLength: 500 }), (line) => {
         const result = foldLine(line);
         for (let i = 1; i < result.length; i++) {
@@ -74,8 +74,8 @@ describe('foldLine', () => {
     expect(result[1]).toBe(` ${'é'.repeat(13)}`);
   });
 
-  it('never splits a multi-byte character across segments', () => {
-    fc.assert(
+  it('never splits a multi-byte character across segments', async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: 'binary', maxLength: 300 }), (line) => {
         const result = foldLine(line);
         const reconstructed = result.map((segment, index) => (index === 0 ? segment : segment.slice(1))).join('');

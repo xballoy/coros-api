@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { InvalidParameterError } from '../../core/invalid-parameter-error.js';
 import { parseTrainingStart } from './parse-training-start.js';
@@ -17,8 +17,8 @@ const validTimeArbitrary = fc
 const invalidTimeArbitrary = fc.string().filter((s) => !/^\d{2}:\d{2}$/.test(s));
 
 describe('parseTrainingStart', () => {
-  it('parses valid HH:mm times and returns correct hour/minute', () => {
-    fc.assert(
+  it('parses valid HH:mm times and returns correct hour/minute', async () => {
+    await fc.assert(
       fc.property(validTimeArbitrary, ({ str, hour, minute }) => {
         const result = parseTrainingStart(str);
         expect(result.hour).toBe(hour);
@@ -27,8 +27,8 @@ describe('parseTrainingStart', () => {
     );
   });
 
-  it('throws InvalidParameterError for strings not matching HH:mm', () => {
-    fc.assert(
+  it('throws InvalidParameterError for strings not matching HH:mm', async () => {
+    await fc.assert(
       fc.property(invalidTimeArbitrary, (input) => {
         expect(() => parseTrainingStart(input)).toThrow(InvalidParameterError);
       }),
