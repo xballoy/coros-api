@@ -26,30 +26,30 @@
   },
   "homepage": "https://github.com/xballoy/coros-api#readme",
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@kjanat/actionlint": "1.17.1",
-    "@nestjs/cli": "12.0.15",
-    "@nestjs/schematics": "12.0.17",
-    "@nestjs/testing": "12.7.3",
+    "@nestjs/cli": "12.1.0",
+    "@nestjs/schematics": "12.1.0",
+    "@nestjs/testing": "12.7.6",
     "@swc-node/register": "1.12.1",
     "@swc/cli": "0.8.2",
-    "@swc/core": "1.16.31",
+    "@swc/core": "1.16.32",
     "@tsconfig/node26": "26.0.2",
     "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "fast-check": "4.11.1",
     "lefthook": "2.3.3",
-    "msw": "3.0.11",
+    "msw": "3.0.13",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "unplugin-swc": "2.0.0",
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@nestjs/axios": "12.0.2",
-    "@nestjs/common": "12.7.3",
-    "@nestjs/core": "12.7.3",
-    "axios": "1.22.0",
+    "@nestjs/axios": "12.0.3",
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
+    "axios": "1.23.0",
     "dayjs": "1.11.23",
     "dotenv": "18.0.10",
     "nest-commander": "3.21.0",
@@ -57,5 +57,5 @@
     "rxjs": "7.8.2",
     "zod": "4.6.7"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
