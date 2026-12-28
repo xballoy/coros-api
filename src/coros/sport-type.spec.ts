@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DefaultSportType, getSportTypeValueFromKey, isValidSportTypeKey, SportTypeKeys } from './sport-type.js';
 
@@ -14,8 +14,8 @@ describe('Sport Type', () => {
       expect(isValidSportTypeKey(sportType)).toBe(true);
     });
 
-    it('should be an invalid sport type', () => {
-      fc.assert(
+    it('should be an invalid sport type', async () => {
+      await fc.assert(
         fc.property(InvalidSportTypeArbitrary, (input) => {
           expect(isValidSportTypeKey(input)).toBe(false);
         }),

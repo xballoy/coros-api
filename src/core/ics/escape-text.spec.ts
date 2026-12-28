@@ -1,10 +1,10 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { escapeText } from './escape-text.js';
 
 describe('escapeText', () => {
-  it('output never contains unescaped commas', () => {
-    fc.assert(
+  it('output never contains unescaped commas', async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 200 }), (input) => {
         const result = escapeText(input);
         // Every comma should be preceded by a backslash
@@ -18,8 +18,8 @@ describe('escapeText', () => {
     );
   });
 
-  it('output never contains unescaped semicolons', () => {
-    fc.assert(
+  it('output never contains unescaped semicolons', async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 200 }), (input) => {
         const result = escapeText(input);
         for (let i = 0; i < result.length; i++) {
@@ -32,8 +32,8 @@ describe('escapeText', () => {
     );
   });
 
-  it('output never contains literal newlines', () => {
-    fc.assert(
+  it('output never contains literal newlines', async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 200 }), (input) => {
         const result = escapeText(input);
         expect(result).not.toMatch(/\r?\n/);
@@ -41,9 +41,9 @@ describe('escapeText', () => {
     );
   });
 
-  it('returns input unchanged when no special characters present', () => {
+  it('returns input unchanged when no special characters present', async () => {
     const safeCharArbitrary = fc.string({ maxLength: 100 }).filter((s) => !/[\\,;\r\n]/.test(s));
-    fc.assert(
+    await fc.assert(
       fc.property(safeCharArbitrary, (input) => {
         expect(escapeText(input)).toBe(input);
       }),
